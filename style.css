@@ -262,6 +262,9 @@ body {
 }
 
 .filters .result-row button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   min-height: 36px;
   padding: 6px 12px;
   font-size: 0.85rem;
