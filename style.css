@@ -249,9 +249,28 @@ body {
   flex-shrink: 0;
 }
 
+.result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .result-count {
   font-size: 0.82rem;
   color: var(--text-dim);
+}
+
+.filters .result-row button {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.filters .result-row button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 /* ---------- Friend list (contact-style rows) ---------- */
@@ -768,7 +787,7 @@ dialog#detailModal::backdrop {
 
   .checkbox-filter { white-space: nowrap; }
 
-  .result-count { margin-left: auto; }
+  .result-row { margin-left: auto; }
 }
 
 /* ---------- Login ---------- */

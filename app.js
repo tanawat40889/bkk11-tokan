@@ -384,6 +384,7 @@ function bindEvents() {
     updateDependentFilters();
     applyFilters();
   });
+  document.getElementById('exportBtn').addEventListener('click', exportXlsx);
   document.getElementById('modalClose').addEventListener('click', closeDetail);
   bindDetailEvents();
 
@@ -424,6 +425,8 @@ function applyFilters() {
     return true;
   });
 
+  shownRecords = result;
+  document.getElementById('exportBtn').disabled = !result.length;
   renderCards(result);
   document.getElementById('resultCount').textContent = `พบ ${result.length} จาก ${allRecords.length} คน`;
 
@@ -431,6 +434,38 @@ function applyFilters() {
   const countEl = document.getElementById('filterCount');
   countEl.textContent = activeCount;
   countEl.hidden = activeCount === 0;
+}
+
+// ดาวน์โหลดรายชื่อที่แสดงอยู่ (ตามตัวกรองและลำดับบนหน้าจอ) เป็น .xlsx
+let shownRecords = [];
+
+function exportXlsx() {
+  const cols = [
+    ['ลำดับ', 7, (r, i) => i + 1],
+    ['รหัสสมาชิก', 12, r => r.mt_co],
+    ['ชื่อ', 16, r => r.given_name],
+    ['นามสกุล', 20, r => r.family_name],
+    ['ภาค', 16, r => r.phak_name],
+    ['เขต', 16, r => r.khet_name],
+    ['ตำบล', 16, r => r.tambon_name],
+    ['หมู่', 16, r => r.moo_name],
+    ['ฝ่าย', 13, r => r.division_name],
+    ['ตำแหน่ง', 16, r => r.position_name],
+    ['สถานะโงะฮนซน', 18, r => r.member_status],
+    ...(senseiRoom ? [['ห้องที่ระลึก อ. ผู้มีพระคุณ', 28, senseiText]] : []),
+    ['รูปถ่าย', 12, r => (r.photo_flag ? 'ขาดรูปถ่าย' : 'มีรูปถ่าย')],
+    ['รหัสหัวหน้าครอบครัว', 18, r => r.family_head_code],
+  ];
+  const records = sortRecords(shownRecords, document.getElementById('sortOrder').value);
+  const rows = [cols.map(c => c[0]), ...records.map((r, i) => cols.map(c => c[2](r, i)))];
+  const url = URL.createObjectURL(buildXlsx('รายชื่อ', rows, cols.map(c => c[1])));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `โทกัง-BKK11-${new Date().toLocaleDateString('sv-SE')}.xlsx`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
 // สระนำ (เ แ โ ใ ไ) เขียนไว้หน้าพยัญชนะ แต่จัดลำดับตามพยัญชนะ จึงต้องขยับตัวอักษร
