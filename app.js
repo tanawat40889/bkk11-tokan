@@ -4,7 +4,7 @@ const PAGE_SIZE = 1000; // PostgREST จำกัดแถวต่อ request
 const NOTES_KEY = 'tokan_notes_v1';
 const SESSION_KEY = 'tokan_session_v1';
 
-const LEVEL_LABEL = { all: 'ทุกภาค', phak: 'ภาค', khet: 'เขต', tambon: 'ตำบล', moo: 'หมู่' };
+const LEVEL_LABEL = { all: 'รวมภาค', phak: 'ภาค', khet: 'เขต', tambon: 'ตำบล', moo: 'หมู่' };
 
 // เก็บใน localStorage เพื่อให้ login ค้างไว้จนกว่าจะออกจากระบบหรือเปลี่ยนเครื่อง
 function loadSession() {
