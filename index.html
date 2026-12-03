@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2M7aoJesahgmi0Qe5OE2yirpNg3sQtqrxyQNFRwe4Bs='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cqdzfsucpivsgznfpjxl.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>โทกังรวมภาคกรุงเทพ 11</title>
+<title>Tokan BKK11</title>
 <script>
   try {
     var t = localStorage.getItem('tokan_theme');
@@ -13,7 +13,12 @@
   } catch (e) {}
 </script>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="assets/pwa-apple-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f4f5f7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tokan BKK11">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,9 +30,8 @@
 <div id="bkkLoader" class="bkk-loader" role="status" aria-live="polite">
   <div class="bkk-loader__mark">
     <span class="bkk-loader__ring" aria-hidden="true"></span>
-    <img class="bkk-loader__icon" src="assets/loader-icon.png" alt="" width="72" height="72">
+    <img class="bkk-loader__icon" src="assets/loader-icon.png" alt="" width="120" height="120">
   </div>
-  <img class="bkk-loader__brand" src="assets/bkk11-logo.png" alt="BKK11 รวมภาคกรุงเทพ" height="30">
   <p class="bkk-loader__text">กำลังโหลดโทกัง…</p>
   <a class="bkk-loader__retry" href="">โหลดไม่ขึ้น? ลองใหม่</a>
 </div>
@@ -37,8 +41,8 @@
   <img class="corner-logo" src="assets/bkk11-logo.png" alt="BKK11 รวมภาคกรุงเทพ" height="32">
   <button type="button" class="theme-btn" data-theme-toggle></button>
   <form id="loginForm" class="login-card" autocomplete="off">
-    <img class="login-logo" src="assets/icon-512.png" alt="" width="72" height="72">
-    <h1>โทกังรวมภาคกรุงเทพ 11</h1>
+    <img class="login-logo" src="assets/logo-512.png" alt="" width="120" height="120">
+    <h1>Tokan BKK11</h1>
     <label>Username
       <input id="loginName" type="text" required maxlength="100" autocomplete="off">
     </label>
@@ -47,15 +51,23 @@
     </label>
     <div id="loginError" class="login-error" role="alert" hidden></div>
     <button type="submit">เข้าสู่ระบบ</button>
+    <div id="linkLogin" class="link-login" hidden>
+      <label>หรือวางลิงก์เข้าระบบ
+        <input id="loginLink" type="text" inputmode="url" autocomplete="off" placeholder="https://…#i=…">
+      </label>
+      <button type="button" id="linkLoginBtn">เข้าด้วยลิงก์</button>
+    </div>
     <p class="login-hint">พิมพ์ Username + Password เข้าระบบได้เฉพาะหัวหน้าระดับรวมภาค (ทั้ง 4 ฝ่าย)<br>ผู้นำท่านอื่นเข้าได้จาก <b>ลิงก์เข้าระบบ</b> หรือ <b>สแกน QR</b> ที่หัวหน้าส่งให้</p>
+    <button type="button" class="install-link" data-install>📲 วิธีลงแอป</button>
   </form>
 </section>
 
 <div id="app" hidden>
 
   <header class="topbar">
-    <h1>โทกังรวมภาคกรุงเทพ 11</h1>
+    <h1>Tokan BKK11</h1>
     <div class="scope-badge" id="scopeBadge"></div>
+    <button type="button" class="logout-btn" data-install>📲 วิธีลงแอป</button>
     <button type="button" id="sigBtn" class="logout-btn" hidden>ลายเซ็นของฉัน</button>
     <a id="areasLink" class="logout-btn areas-link" href="areas.html" hidden>แอดมิน</a>
     <button type="button" class="theme-btn" data-theme-toggle></button>
@@ -129,6 +141,27 @@
   <form method="dialog" class="modal-form">
     <button type="button" class="modal-close" id="modalClose">&times;</button>
     <div id="modalBody"></div>
+  </form>
+</dialog>
+
+<dialog id="installModal">
+  <form method="dialog" class="modal-form install-guide">
+    <button class="modal-close" aria-label="ปิด">&times;</button>
+    <h2>วิธีลงแอป Tokan BKK11</h2>
+    <h3>iPhone / iPad</h3>
+    <ol>
+      <li>เปิดเว็บนี้ด้วย <b>Safari</b> (ถ้าเปิดจาก LINE ให้เลือก "เปิดในเบราว์เซอร์")</li>
+      <li>กดปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรชี้ขึ้น บางรุ่นอยู่ในเมนู ⋯)</li>
+      <li>เลือก <b>เพิ่มลงในหน้าจอโฮม</b> แล้วกด <b>เพิ่ม</b></li>
+    </ol>
+    <h3>Android</h3>
+    <ol>
+      <li>เปิดเว็บนี้ด้วย <b>Chrome</b></li>
+      <li>กดเมนู <b>⋮</b> มุมขวาบน</li>
+      <li>เลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b> แล้วกด <b>ติดตั้ง</b></li>
+    </ol>
+    <h3>คนที่เข้าด้วยลิงก์หรือ QR</h3>
+    <p>แอปบน iPhone ต้องเข้าระบบใหม่อีกครั้ง: คัดลอกลิงก์เข้าระบบของตัวเอง เปิดแอป แล้ววางในช่อง <b>หรือวางลิงก์เข้าระบบ</b></p>
   </form>
 </dialog>
 

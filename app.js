@@ -60,6 +60,7 @@ function currentTheme() {
 function renderThemeButtons() {
   const label = currentTheme() === 'dark' ? '☀ โหมดสว่าง' : '🌙 โหมดมืด';
   document.querySelectorAll('[data-theme-toggle]').forEach(b => { b.textContent = label; });
+  document.querySelector('meta[name="theme-color"]').content = currentTheme() === 'dark' ? '#0f1218' : '#f4f5f7';
 }
 
 function initTheme() {
@@ -99,8 +100,41 @@ function showLogin(msg = '') {
   err.hidden = !msg;
 }
 
+// ต้องเป็น function declaration: init() ถูกเรียกก่อนถึงบรรทัดนี้
+function isInstalledApp() { return matchMedia('(display-mode: standalone)').matches || !!navigator.standalone; }
+
+// ปุ่มวิธีลงแอป: ซ่อนเมื่อเปิดจากแอปที่ลงแล้ว
+function initInstallGuide() {
+  document.querySelectorAll('[data-install]').forEach(b => {
+    b.hidden = isInstalledApp();
+    b.addEventListener('click', () => document.getElementById('installModal').showModal());
+  });
+}
+
+// แอปที่ติดตั้งบน iOS ไม่ใช้ session ร่วมกับ Safari และลิงก์เข้าระบบเปิดใน Safari เสมอ จึงต้องให้วางลิงก์ในแอปได้
+function initLinkLogin() {
+  if (!isInstalledApp()) return;
+  const box = document.getElementById('linkLogin');
+  const input = document.getElementById('loginLink');
+  const btn = document.getElementById('linkLoginBtn');
+  const submit = async () => {
+    const m = /#i=([A-Za-z0-9_-]{20,64})/.exec(input.value);
+    if (!m) { showLogin('ลิงก์ไม่ถูกต้อง คัดลอกมาทั้งลิงก์แล้ววางใหม่'); return; }
+    btn.disabled = true;
+    input.value = '';
+    await redeemInvite(m[1]);
+    btn.disabled = false;
+  };
+  btn.addEventListener('click', submit);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+  box.hidden = false;
+}
+
 async function init() {
   initTheme();
+  initLinkLogin();
+  initInstallGuide();
+  navigator.serviceWorker?.register('sw.js').catch(() => {});
   document.getElementById('loginForm').addEventListener('submit', onLogin);
   // สมาชิกใช้ Password ตัวเลข (แป้นตัวเลข) ส่วน staff ใช้ Password ที่มีตัวอักษร
   document.getElementById('loginName').addEventListener('input', e => {
@@ -236,8 +270,8 @@ async function start(s, retried = false) {
         return start(next, true);
       }
     }
-    clearSession();
-    showLogin(e.status === 401 ? 'หมดเวลาเข้าสู่ระบบ กรุณาเข้าใหม่' : 'โหลดข้อมูลไม่สำเร็จ');
+    if (e.status === 401) clearSession();
+    showLogin(e.status === 401 ? 'หมดเวลาเข้าสู่ระบบ กรุณาเข้าใหม่' : 'โหลดข้อมูลไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วรีเฟรช');
     return;
   }
   if (!records.length) {
@@ -470,7 +504,7 @@ function exportXlsx() {
   const url = URL.createObjectURL(buildXlsx(sheets, cols.map(c => c[1])));
   const a = document.createElement('a');
   a.href = url;
-  a.download = `โทกัง-BKK11-${new Date().toLocaleDateString('sv-SE')}.xlsx`;
+  a.download = `Tokan-BKK11-${new Date().toLocaleDateString('sv-SE')}.xlsx`;
   document.body.append(a);
   a.click();
   a.remove();
@@ -792,7 +826,7 @@ function qrPng(svg, px = 720) {
 
 function showInviteResult(out, d, rec) {
   const url = `${location.origin}${location.pathname}?openExternalBrowser=1#i=${d.token}`;
-  const text = `🔑 ลิงก์เข้าระบบโทกังรวมภาคกรุงเทพ 11\nสำหรับ ${d.target.name}\nกดลิงก์เพื่อเข้าใช้งานได้เลย (ลิงก์ส่วนตัว ใช้ได้ตลอด) กรุณาอย่าส่งต่อให้ผู้อื่น\n${url}`;
+  const text = `🔑 ลิงก์เข้าระบบ Tokan BKK11\nสำหรับ ${d.target.name}\nกดลิงก์เพื่อเข้าใช้งานได้เลย (ลิงก์ส่วนตัว ใช้ได้ตลอด) กรุณาอย่าส่งต่อให้ผู้อื่น\n${url}`;
   out.hidden = false;
   out.innerHTML = `
     <p class="invite-ok">${d.renewed ? '✅ สร้างลิงก์ใหม่' : '✅ ลิงก์'}ของ ${escapeHtml(d.target.name)} (ใช้ได้ตลอด ไม่หมดอายุ)</p>
