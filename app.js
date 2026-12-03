@@ -468,7 +468,7 @@ function applyFilters() {
 }
 
 // ดาวน์โหลดรายชื่อที่แสดงอยู่ (ตามตัวกรอง) เป็น .xlsx แยกแท็บตามเขต
-// ลำดับแถว: พื้นที่ > ครอบครัว > ผู้รับโงะฮนซนก่อน > รหัสสมาชิก (ไม่ขึ้นกับการเรียงบนหน้าจอ)
+// ลำดับแถวเหมือนไฟล์ทะเบียนต้นฉบับ: พื้นที่ > ครอบครัว > รหัสสมาชิก (ไม่ขึ้นกับการเรียงบนหน้าจอ)
 let shownRecords = [];
 
 function exportXlsx() {
@@ -489,8 +489,7 @@ function exportXlsx() {
     ['รหัสหัวหน้าครอบครัว', 18, r => r.family_head_code],
   ];
   const familyKey = r => r.family_head_code ?? r.mt_co;
-  const isReceiver = r => /ผู้รับ/.test(r.member_status || '');
-  const compareRegistry = (a, b) => compareArea(a, b) || familyKey(a) - familyKey(b) || isReceiver(b) - isReceiver(a) || a.mt_co - b.mt_co;
+  const compareRegistry = (a, b) => compareArea(a, b) || familyKey(a) - familyKey(b) || a.mt_co - b.mt_co;
   const byKhet = new Map(); // เรียงแท็บตามลำดับพื้นที่
   for (const r of [...shownRecords].sort(compareRegistry)) {
     const key = `${r.phak_name || ''}\u0001${r.khet_name || ''}`;
