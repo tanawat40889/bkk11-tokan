@@ -56,21 +56,6 @@ body {
 
 /* ---------- Top bar ---------- */
 
-.topbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 16px calc(var(--gutter) + 98px) 8px var(--gutter);  /* ขวาเว้นที่ให้โลโก้ */
-  position: relative;
-  background: var(--bg);
-}
-
-.topbar h1 {
-  font-size: 1.2rem;
-  margin: 0;
-}
-
 .scope-badge {
   font-size: 0.78rem;
   color: var(--primary);
@@ -657,7 +642,6 @@ dialog#detailModal::backdrop {
 @media (min-width: 641px) {
   :root { --gutter: 24px; }
 
-  .topbar h1 { font-size: 1.4rem; }
   .scope-badge { font-size: 0.85rem; }
 
   /* ตัวกรองยังพับเก็บได้ แต่เปิดออกเป็นตาราง 3 คอลัมน์ */
@@ -878,18 +862,6 @@ dialog#detailModal::backdrop {
   font-size: 0.85rem;
 }
 
-.logout-btn {
-  margin-left: auto;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  border-radius: 8px;
-  padding: 6px 10px;
-  font-family: inherit;
-  font-size: 0.8rem;
-  color: var(--text-dim);
-  cursor: pointer;
-}
-
 /* ---------- Theme toggle ---------- */
 
 .theme-btn {
@@ -904,11 +876,6 @@ dialog#detailModal::backdrop {
   white-space: nowrap;
 }
 
-.topbar .theme-btn { margin-left: auto; }
-.topbar .areas-link { margin-left: 0; text-decoration: none; }
-.topbar #sigBtn { margin-left: 0; }
-.topbar .theme-btn + .logout-btn { margin-left: 0; }
-
 .login-view .theme-btn {
   position: absolute;
   top: 12px;
@@ -921,20 +888,6 @@ dialog#detailModal::backdrop {
   right: 12px;
   height: 32px;
   width: auto;
-}
-
-.topbar-logo {
-  position: absolute;
-  top: 14px;
-  right: var(--gutter);
-  height: 32px;
-  width: auto;
-}
-
-/* มือถือ: ปุ่มชิดซ้ายต่อจากป้ายสิทธิ์ (โลโก้ชิดมุมขวาบนเหมือนทุกขนาดจอ) */
-@media (max-width: 640px) {
-  .topbar .theme-btn { margin-left: 0; }
-  .topbar .logout-btn { margin-left: 0; }
 }
 
 /* ---------- แถบบนของหน้าหลัก + เมนู ---------- */
