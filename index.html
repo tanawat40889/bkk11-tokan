@@ -64,15 +64,25 @@
 
 <div id="app" hidden>
 
-  <header class="topbar">
-    <h1>Tokan BKK11</h1>
-    <div class="scope-badge" id="scopeBadge"></div>
-    <button type="button" class="logout-btn" data-install>📲 วิธีลงแอป</button>
-    <button type="button" id="sigBtn" class="logout-btn" hidden>ลายเซ็นของฉัน</button>
-    <a id="areasLink" class="logout-btn areas-link" href="areas.html" hidden>แอดมิน</a>
-    <button type="button" class="theme-btn" data-theme-toggle></button>
-    <button type="button" id="logoutBtn" class="logout-btn">ออกจากระบบ</button>
-    <img class="topbar-logo" src="assets/bkk11-logo.png" alt="BKK11 รวมภาคกรุงเทพ" height="32">
+  <header class="app-topbar">
+    <img class="app-logo" src="assets/logo-512.png" alt="" width="44" height="44">
+    <div class="app-title">
+      <h1>Tokan BKK11</h1>
+      <div class="scope-badge" id="scopeBadge"></div>
+    </div>
+    <button type="button" id="exportBtn" class="icon-btn" aria-label="ดาวน์โหลด Excel" title="ดาวน์โหลด Excel">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="6" y="2" width="16" height="20" rx="2" fill="#21a366"/><rect x="1" y="6" width="12" height="12" rx="2" fill="#107c41"/><path d="M4.5 9l5 6M9.5 9l-5 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button type="button" id="menuBtn" class="icon-btn" aria-label="เมนู" aria-expanded="false" aria-controls="topMenu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="top-menu" id="topMenu" hidden>
+      <button type="button" id="sigBtn" hidden>✍️ ลายเซ็นของฉัน</button>
+      <a id="areasLink" href="areas.html" hidden>🛠 แอดมิน</a>
+      <button type="button" data-theme-toggle></button>
+      <button type="button" data-install>📲 วิธีลงแอป</button>
+      <button type="button" id="logoutBtn">🚪 ออกจากระบบ</button>
+    </div>
   </header>
 
   <section class="filters">
@@ -116,13 +126,7 @@
       </div>
     </div>
 
-    <div class="result-row">
-      <span class="result-count" id="resultCount"></span>
-      <button id="exportBtn" type="button">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="2" width="16" height="20" rx="2" fill="#21a366"/><rect x="1" y="6" width="12" height="12" rx="2" fill="#107c41"/><path d="M4.5 9l5 6M9.5 9l-5 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
-        ดาวน์โหลด Excel
-      </button>
-    </div>
+    <span class="result-count" id="resultCount"></span>
   </section>
 
   <div class="list-wrap">

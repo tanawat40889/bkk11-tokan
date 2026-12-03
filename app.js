@@ -103,6 +103,16 @@ function showLogin(msg = '') {
 // ต้องเป็น function declaration: init() ถูกเรียกก่อนถึงบรรทัดนี้
 function isInstalledApp() { return matchMedia('(display-mode: standalone)').matches || !!navigator.standalone; }
 
+function initTopMenu() {
+  const btn = document.getElementById('menuBtn');
+  const menu = document.getElementById('topMenu');
+  const set = open => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+  btn.addEventListener('click', () => set(menu.hidden));
+  menu.addEventListener('click', () => set(false));
+  document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !btn.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+}
+
 // ปุ่มวิธีลงแอป: ซ่อนเมื่อเปิดจากแอปที่ลงแล้ว
 function initInstallGuide() {
   document.querySelectorAll('[data-install]').forEach(b => {
@@ -134,6 +144,7 @@ async function init() {
   initTheme();
   initLinkLogin();
   initInstallGuide();
+  initTopMenu();
   navigator.serviceWorker?.register('sw.js').catch(() => {});
   document.getElementById('loginForm').addEventListener('submit', onLogin);
   // สมาชิกใช้ Password ตัวเลข (แป้นตัวเลข) ส่วน staff ใช้ Password ที่มีตัวอักษร
