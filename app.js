@@ -467,7 +467,8 @@ function applyFilters() {
   countEl.hidden = activeCount === 0;
 }
 
-// ดาวน์โหลดรายชื่อที่แสดงอยู่ (ตามตัวกรองและลำดับบนหน้าจอ) เป็น .xlsx แยกแท็บตามเขต
+// ดาวน์โหลดรายชื่อที่แสดงอยู่ (ตามตัวกรอง) เป็น .xlsx แยกแท็บตามเขต
+// ลำดับแถวเหมือนไฟล์ทะเบียนต้นฉบับ: พื้นที่ > ครอบครัว > รหัสสมาชิก (ไม่ขึ้นกับการเรียงบนหน้าจอ)
 let shownRecords = [];
 
 function exportXlsx() {
@@ -487,16 +488,17 @@ function exportXlsx() {
     ['รูปถ่าย', 12, r => (r.photo_flag ? 'ขาดรูปถ่าย' : 'มีรูปถ่าย')],
     ['รหัสหัวหน้าครอบครัว', 18, r => r.family_head_code],
   ];
-  const mode = document.getElementById('sortOrder').value;
+  const familyKey = r => r.family_head_code ?? r.mt_co;
+  const compareRegistry = (a, b) => compareArea(a, b) || familyKey(a) - familyKey(b) || a.mt_co - b.mt_co;
   const byKhet = new Map(); // เรียงแท็บตามลำดับพื้นที่
-  for (const r of [...shownRecords].sort(compareArea)) {
+  for (const r of [...shownRecords].sort(compareRegistry)) {
     const key = `${r.phak_name || ''}\u0001${r.khet_name || ''}`;
     if (!byKhet.has(key)) byKhet.set(key, []);
     byKhet.get(key).push(r);
   }
   const sheets = [...byKhet.values()].map(group => ({
     name: group[0].khet_name || 'ไม่ระบุเขต',
-    rows: [cols.map(c => c[0]), ...sortRecords(group, mode).map((r, i) => cols.map(c => c[2](r, i)))],
+    rows: [cols.map(c => c[0]), ...group.map((r, i) => cols.map(c => c[2](r, i)))],
   }));
   const url = URL.createObjectURL(buildXlsx(sheets, cols.map(c => c[1])));
   const a = document.createElement('a');
