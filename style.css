@@ -1215,3 +1215,11 @@ dialog#detailModal::backdrop {
   font-size: 0.95rem;
   cursor: pointer;
 }
+.form1050-btn:disabled {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.form-btns-note { margin: -8px 0 16px; font-size: 0.8rem; opacity: 0.7; text-align: center; }

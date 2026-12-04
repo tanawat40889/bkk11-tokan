@@ -76,6 +76,7 @@ function initTheme() {
 let allRecords = [];
 let scope = null;   // { phak: 'all'|string[], khet: 'all'|string[] }
 let profile = null; // { name, po, level, phak, khet, tambon, moo }
+let canForms = false; // ออกเอกสารได้ไหม (ช่วงทดสอบ: เฉพาะบัญชีใน form_testers; RLS บังคับซ้ำฝั่ง server)
 let notes = {};     // { [mt_co]: { name, text, updatedAt } }
 let senseiRoom = null; // Map mt_co -> { entered_on, round_note }; null = โหลดไม่ได้ (ซ่อนตัวกรองและเครื่องหมาย)
 
@@ -302,6 +303,8 @@ async function start(s, retried = false) {
   senseiRoom = await fetchSenseiRoom(s.access_token).then(rows => new Map(rows.map(r => [r.mt_co, r]))).catch(() => null);
   document.getElementById('filterSensei').hidden = !senseiRoom;
   await loadAreaOrder();
+  canForms = await restCall('rpc/can_issue_forms', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+    .then(async r => r.ok && await r.json() === true).catch(() => false);
   notes = loadNotes();
   watchSessionExpiry(s);
 
@@ -1073,10 +1076,11 @@ function openDetail(rec) {
       ${rows.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join('')}
     </dl>
     <div class="form-btns">
-      <button type="button" class="form1050-btn" data-form="1050">📄 แบบติดต่องานทะเบียน 1050</button>
-      <button type="button" class="form1050-btn" data-form="1020">📄 แบบขอเสนอหัวหน้า 1020 (เสนอคนนี้)</button>
-      <button type="button" class="form1050-btn" data-form="2020">📄 แบบติดต่อบัตรสมาชิกบำรุง 2020</button>
+      <button type="button" class="form1050-btn" data-form="1050" ${canForms ? '' : 'disabled'}>📄 แบบติดต่องานทะเบียน 1050</button>
+      <button type="button" class="form1050-btn" data-form="1020" ${canForms ? '' : 'disabled'}>📄 แบบขอเสนอหัวหน้า 1020 (เสนอคนนี้)</button>
+      <button type="button" class="form1050-btn" data-form="2020" ${canForms ? '' : 'disabled'}>📄 แบบติดต่อบัตรสมาชิกบำรุง 2020</button>
     </div>
+    ${canForms ? '' : '<p class="form-btns-note">ปิดใช้งานชั่วคราว อยู่ระหว่างทดสอบระบบ</p>'}
     <div class="f1050-history" id="form1050History" hidden></div>
     ${familyMembers.length ? `
       <div class="family-section">
